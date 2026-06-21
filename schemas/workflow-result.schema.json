@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": 1 },
+    "protocol_version": { "const": 1 },
+    "controller_version": { "$ref": "#/$defs/semver" },
+    "trust_mode": { "const": "trusted_task_code" },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "branch": { "$ref": "#/$defs/branchName" },
+    "base_branch": { "$ref": "#/$defs/branchName" },
+    "remote": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$"
+    },
+    "status": {
+      "enum": [
+        "merged",
+        "changes_requested",
+        "merged_cleanup_pending",
+        "failed",
+        "manual_attention"
+      ]
+    },
+    "stage": {
+      "enum": [
+        "preflight",
+        "review",
+        "awaiting_changes",
+        "integration",
+        "remote_verification",
+        "cleanup",
+        "complete",
+        "manual_attention"
+      ]
+    },
+    "message": { "type": "string" },
+    "reviewed_commit": { "$ref": "#/$defs/nullableSha" },
+    "round": {
+      "anyOf": [
+        { "type": "integer", "minimum": 1, "maximum": 5 },
+        { "type": "null" }
+      ]
+    },
+    "decision": {
+      "anyOf": [
+        { "enum": ["approved", "changes_requested"] },
+        { "type": "null" }
+      ]
+    },
+    "review_branch": { "$ref": "#/$defs/nullableString" },
+    "review_commit": { "$ref": "#/$defs/nullableSha" },
+    "merged_commit": { "$ref": "#/$defs/nullableSha" },
+    "pending_cleanup_branches": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "recoverable": { "type": "boolean" }
+  },
+  "required": [
+    "schema_version",
+    "protocol_version",
+    "controller_version",
+    "trust_mode",
+    "task_id",
+    "branch",
+    "base_branch",
+    "remote",
+    "status",
+    "stage",
+    "message",
+    "reviewed_commit",
+    "round",
+    "decision",
+    "review_branch",
+    "review_commit",
+    "merged_commit",
+    "pending_cleanup_branches",
+    "recoverable"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+    },
+    "semver": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?(?:\\+[0-9A-Za-z.-]+)?$"
+    },
+    "nullableSha": {
+      "anyOf": [
+        { "$ref": "#/$defs/sha" },
+        { "type": "null" }
+      ]
+    },
+    "nullableString": {
+      "anyOf": [
+        { "type": "string", "pattern": "^(?!-)[^\\u0000-\\u001f\\u007f]+$" },
+        { "type": "null" }
+      ]
+    },
+    "branchName": {
+      "type": "string",
+      "pattern": "^(?!-)[^\\u0000-\\u001f\\u007f]+$"
+    }
+  }
+}
