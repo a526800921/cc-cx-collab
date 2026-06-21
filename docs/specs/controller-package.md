@@ -22,9 +22,12 @@ cc-cx-collab/
     *.schema.json
   prompts/
     review.md
+  skills/
+    cc-cx-workflow/
+      SKILL.md
 ```
 
-`package.json` 通过 `bin` 暴露 `cc-cx`，并通过 `files` 明确包含 bin、src、schemas 和 prompts。
+`package.json` 通过 `bin` 暴露 `cc-cx`，并通过 `files` 明确包含 bin、src、schemas、prompts 和 skill 源文件。
 
 ## 安装与版本
 
@@ -89,3 +92,4 @@ cc-cx run \
 - 从生成的 tarball 安装到临时 prefix，而不是从源码目录直接执行测试。
 - 验证 `cc-cx --version`、6 个 Schema、prompt 和内部模块均来自安装包。
 - 在独立目标 fixture 中运行，确认任务仓库同名脚本/Schema 不会被加载。
+- 验证用户级 `cc-cx-workflow` skill 与当前 controller/protocol 版本兼容；skill 不从目标任务分支加载。

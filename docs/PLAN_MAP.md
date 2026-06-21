@@ -10,7 +10,7 @@
 
 | 计划 | 类型 | 状态 | 前置依赖 | 替代/冲突 | 重叠修改点 |
 |---|---|---|---|---|---|
-| `docs/plans/cc-cx-collab.md` | 构造计划 | 计划中 | 5 个 ADR、6 个专项规格 | 替代根目录 `cc-cx-collab-plan.md` | 控制器、审查、集成、Schema |
+| `docs/plans/cc-cx-collab.md` | 构造计划 | 计划中 | 5 个 ADR、7 个专项规格 | 替代根目录 `cc-cx-collab-plan.md` | Skill、控制器、审查、集成、Schema |
 
 状态统一使用：`草案`、`计划中`、`实施中`、`已完成`、`已替代`、`已废弃`。
 
@@ -29,6 +29,7 @@
 | `docs/specs/validation-and-config.md` | 可信配置、6 个 Schema 和 Ajv 校验 |
 | `docs/specs/input-and-safety.md` | CLI、Git ref、remote、路径边界和精确删除安全规则 |
 | `docs/specs/controller-package.md` | npm CLI 包、安装、版本和目标仓库边界 |
+| `docs/specs/claude-code-skill.md` | 用户需求、cc 实现循环和控制器退出码适配 |
 
 ## 推荐实施顺序
 
@@ -37,8 +38,9 @@
 3. 落实包内 6 个 Schema、Ajv 校验器和目标仓库可信 `.cc-cx/config.json`。
 4. 实现内部单轮审查模块和集成模块。
 5. 实现 `cc-cx run` 总控和幂等状态恢复。
-6. 增加并发、中断、远程状态未知和部分清理失败测试。
-7. 用至少两轮评审的真实小任务完成端到端验证。
+6. 实现并验证用户级 `cc-cx-workflow` skill。
+7. 增加并发、中断、远程状态未知和部分清理失败测试。
+8. 用 skill 驱动至少两轮评审的真实小任务完成端到端验证。
 
 ## 不变量
 

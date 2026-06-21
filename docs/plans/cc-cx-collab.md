@@ -5,7 +5,7 @@
 - 类型：构造计划
 - 状态：计划中
 - 上游决策：`docs/adr/0001-sync-review-architecture.md`、`docs/adr/0002-review-archive-and-auto-merge.md`、`docs/adr/0003-macos-node-runtime.md`、`docs/adr/0004-independent-controller-package.md`、`docs/adr/0005-trusted-task-code.md`
-- 前置依赖：6 个专项规格和 6 个 JSON Schema
+- 前置依赖：7 个专项规格和 6 个 JSON Schema
 - 替代关系：替代根目录 `cc-cx-collab-plan.md`
 
 ## 目标与证据
@@ -16,7 +16,7 @@
 
 ## 范围
 
-- 包含：独立安装的 macOS Node.js CLI、zsh 入口、Codex 非交互审查、Git 分支协议、JSON Schema、验证门禁、评审归档、自动 squash、幂等恢复。
+- 包含：Claude Code 用户级 skill、独立安装的 macOS Node.js CLI、zsh 入口、Codex 非交互审查、Git 分支协议、JSON Schema、验证门禁、评审归档、自动 squash、幂等恢复。
 - 不包含：后台轮询、Webhook/CI 触发、PR 合并、普通 merge/rebase、cx 修改业务代码、Windows 专用实现、外部 PR/fork/第三方不可信代码。
 
 ## 不变量
@@ -42,7 +42,8 @@
 4. 实现包内 integrate 模块：汇总轮次、验证、归档、隔离 squash、push、远程确认和精确清理。
 5. 实现 `cc-cx` bin：恢复远程事实、自动发现轮次、复用结果、驱动状态机并输出终态。
 6. 增加输入/ref/path/symlink/精确删除安全测试、fixture replay 和 Git 集成测试。
-7. 在真实小任务上完成至少两轮评审的端到端验证。
+7. 按 `docs/specs/claude-code-skill.md` 创建并验证 `cc-cx-workflow` skill。
+8. 由 skill 驱动真实小任务完成至少两轮评审的端到端验证。
 
 ## 公共契约与迁移
 
@@ -52,6 +53,7 @@
 - 配置、Schema 和校验：`docs/specs/validation-and-config.md`
 - CLI、Git 和路径安全：`docs/specs/input-and-safety.md`
 - 控制器分发和信任边界：`docs/specs/controller-package.md`
+- Claude Code 对话适配：`docs/specs/claude-code-skill.md`
 - 字段结构的唯一事实来源：控制器包 `schemas/*.schema.json`
 
 根目录旧计划不保留兼容副本，避免双重事实来源。后续语义变化必须先更新对应 ADR/spec/Schema，再同步本计划状态。
@@ -67,6 +69,8 @@
 - [ ] Step 0 fixture 在未实现状态失败，在完成实现后通过。
 - [ ] 6 个 Schema 均有正反例并通过 Ajv 校验。
 - [ ] 从 npm tarball 安装的控制器可运行，且不会加载目标任务分支中的同名脚本、Schema 或 prompt。
+- [ ] `cc-cx-workflow` skill 只负责编排 cc 和控制器，不复制或绕过控制器状态机。
+- [ ] skill 对退出码 0/1/2/3/4 的处理均有场景测试。
 - [ ] cx 只读边界和评审提交白名单有自动化测试。
 - [ ] `0/1/2/3/4` 五类终态及幂等恢复均有测试。
 - [ ] 非法 CLI、ref、remote、路径穿越、symlink 和伪造删除分支均在任何远程修改前失败。
