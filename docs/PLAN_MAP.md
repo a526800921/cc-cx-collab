@@ -10,7 +10,12 @@
 
 | 计划 | 类型 | 状态 | 前置依赖 | 替代/冲突 | 重叠修改点 |
 |---|---|---|---|---|---|
-| `docs/plans/cc-cx-collab.md` | 构造计划 | 计划中 | 5 个 ADR、7 个专项规格 | 替代根目录 `cc-cx-collab-plan.md` | Skill、控制器、审查、集成、Schema |
+| `docs/plans/cc-cx-collab.md` | 总路线图 | 计划中 | 5 个 ADR、7 个专项规格 | 替代根目录 `cc-cx-collab-plan.md` | 汇总以下 5 个阶段，不承载重复契约 |
+| `docs/plans/00-foundation.md` | 构造计划 | 计划中 | ADR、spec、现有 Schema | 无 | npm 包、Schema、Git fixture、测试基线 |
+| `docs/plans/01-review-mvp.md` | 构造计划 | 草案 | 阶段 0 | 无 | CLI、审查范围、Codex 调用、评审分支 |
+| `docs/plans/02-integration-archive.md` | 构造计划 | 草案 | 阶段 1 | 无 | 验证门禁、归档、squash、推送、清理 |
+| `docs/plans/03-recovery-hardening.md` | 构造计划 | 草案 | 阶段 2 | 无 | 状态机、幂等、安全校验、故障恢复 |
+| `docs/plans/04-skill-distribution.md` | 构造计划 | 草案 | 阶段 3 | 无 | npm 分发、Claude Code skill、真实 E2E |
 
 状态统一使用：`草案`、`计划中`、`实施中`、`已完成`、`已替代`、`已废弃`。
 
@@ -33,14 +38,13 @@
 
 ## 推荐实施顺序
 
-1. 创建 Step 0 临时 Git 仓库和协议 fixture，证明现有流程尚不可运行。
-2. 建立可固定版本安装的 `cc-cx` npm CLI 包及发布验证。
-3. 落实包内 6 个 Schema、Ajv 校验器和目标仓库可信 `.cc-cx/config.json`。
-4. 实现内部单轮审查模块和集成模块。
-5. 实现 `cc-cx run` 总控和幂等状态恢复。
-6. 实现并验证用户级 `cc-cx-workflow` skill。
-7. 增加并发、中断、远程状态未知和部分清理失败测试。
-8. 用 skill 驱动至少两轮评审的真实小任务完成端到端验证。
+1. 阶段 0：建立 npm 包、Schema 校验、Git fixture 和失败基线。
+2. 阶段 1：交付只读评审 MVP，先验证 `cc push → cx review → cc 查看结果`。
+3. 阶段 2：加入自动集成、评审归档和验证后的精确分支清理。
+4. 阶段 3：补齐幂等恢复、并发、异常状态和输入安全测试。
+5. 阶段 4：完成固定版本分发、用户级 skill 和真实两轮端到端验证。
+
+阶段必须按顺序通过验收门禁。阶段 1 完成后先进行实际试用；若运行反馈改变协议、状态语义或安全边界，先同步 ADR/spec/Schema 和本地图，再进入阶段 2。
 
 ## 不变量
 
@@ -61,3 +65,4 @@
 | 2026-06-21 | 将 897 行单文件拆分为计划、ADR、spec 和 Schema | `docs/plans/cc-cx-collab.md` | 根计划作为唯一实施索引，详细契约下沉 |
 | 2026-06-21 | 控制器改为目标仓库外独立安装的 Node CLI | `docs/plans/cc-cx-collab.md` | 新增 ADR-0004 和控制器包规格，Schema 迁入包根目录 |
 | 2026-06-21 | 明确第一版任务代码信任模型 | `docs/plans/cc-cx-collab.md` | 新增 ADR-0005，限制为当前用户和 cc 控制的分支 |
+| 2026-06-21 | 将一次性实施拆为 5 个可独立验收阶段 | `docs/plans/00-foundation.md` 至 `04-skill-distribution.md` | 总计划改为路线图，阶段 1 后设置真实试用反馈门禁 |

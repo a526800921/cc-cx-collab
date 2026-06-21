@@ -2,7 +2,7 @@
 
 ## 元数据
 
-- 类型：构造计划
+- 类型：总路线图
 - 状态：计划中
 - 上游决策：`docs/adr/0001-sync-review-architecture.md`、`docs/adr/0002-review-archive-and-auto-merge.md`、`docs/adr/0003-macos-node-runtime.md`、`docs/adr/0004-independent-controller-package.md`、`docs/adr/0005-trusted-task-code.md`
 - 前置依赖：7 个专项规格和 6 个 JSON Schema
@@ -27,23 +27,19 @@
 - 任何无法确认的远程状态都不得通过猜测继续自动合并。
 - 第一版验证命令以当前用户权限执行，仅适用于 `trusted_task_code`；不宣称提供 OS 级隔离。
 
-## Step 0：失败证据
+## 分阶段实施
 
-1. 初始化带远程 bare repo 的临时 Git fixture。
-2. 创建任务分支和两轮预制评审输入。
-3. 证明尚不存在可运行的 `cc-cx.mjs`、Schema 校验、归档和幂等清理。
-4. 固定预期的分支、提交图、退出码、归档树和 JSON fixture。
+| 阶段 | 计划 | 可交付结果 | 进入条件 |
+|---|---|---|---|
+| 0 | `docs/plans/00-foundation.md` | 可重复执行的包、Schema 和 Git 测试基线 | ADR/spec/Schema 已可用 |
+| 1 | `docs/plans/01-review-mvp.md` | 手工调用 CLI 完成只读评审闭环 | 阶段 0 验收通过 |
+| 2 | `docs/plans/02-integration-archive.md` | approved 后自动验证、归档、squash 和清理 | 阶段 1 试用结论已记录 |
+| 3 | `docs/plans/03-recovery-hardening.md` | 异常、重复调用和并发下可安全恢复 | 阶段 2 验收通过 |
+| 4 | `docs/plans/04-skill-distribution.md` | 用户通过 cc 需求对话驱动完整流程 | 阶段 3 验收通过 |
 
-## 实施步骤
+阶段 1 是第一个可用版本。完成后必须使用真实任务试运行，并将反馈作为阶段 2 的门禁；不得为了提前实现自动合并而跳过该验证。
 
-1. 创建 `.nvmrc`、npm CLI 包结构、锁文件、6 个 Schema、正反例 fixture 和校验模块。
-2. 创建可信 `.cc-cx/config.json` fixture，覆盖 pre-squash、archive scan、post-squash 三阶段门禁。
-3. 实现包内 review 模块：锁定配置和审查范围、只读调用 cx、校验结果、生成并推送评审提交。
-4. 实现包内 integrate 模块：汇总轮次、验证、归档、隔离 squash、push、远程确认和精确清理。
-5. 实现 `cc-cx` bin：恢复远程事实、自动发现轮次、复用结果、驱动状态机并输出终态。
-6. 增加输入/ref/path/symlink/精确删除安全测试、fixture replay 和 Git 集成测试。
-7. 按 `docs/specs/claude-code-skill.md` 创建并验证 `cc-cx-workflow` skill。
-8. 由 skill 驱动真实小任务完成至少两轮评审的端到端验证。
+各阶段只记录范围、实施顺序和验收证据。角色边界、字段、状态机及 Git 协议继续以 ADR、spec 和 Schema 为唯一事实来源。
 
 ## 公共契约与迁移
 
